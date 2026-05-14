@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Milk Records</title>
+</head>
+<body>
+
+<h2>Milk History</h2>
+
+<table border="1">
+    <tr>
+        <th>Milk (Litres)</th>
+        <th>Date</th>
+    </tr>
+
+    {% for row in records %}
+    <tr>
+        <td>{{ row[0] }}</td>
+        <td>{{ row[1] }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<br>
+<a href="/animals">Back</a>
+
+</body>
+</html>

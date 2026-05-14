@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Animal</title>
+</head>
+<body>
+
+<h2>Edit Animal</h2>
+
+<form method="POST">
+    <label>Name:</label>
+    <input type="text" name="name" value="{{ animal[2] }}" required><br><br>
+
+    <label>Breed:</label>
+    <select name="breed" required>
+        <option {% if animal['breed']=="Holstein Friesian" %}selected{% endif %}>Holstein Friesian</option>
+
+        <option {% if animal['breed']=="Jersey" %}selected{% endif %}>Jersey</option>
+
+        <option {% if animal['breed']=="Gir" %}selected{% endif %}>Gir</option>
+
+        <option {% if animal['breed']=="Sahiwal" %}selected{% endif %}>Sahiwal</option>
+
+        <option {% if animal['breed']=="Red Sindhi" %}selected{% endif %}>Red Sindhi</option>
+
+        <option {% if animal['breed']=="Brown Swiss" %}selected{% endif %}>Brown Swiss</option>
+
+        <option {% if animal['breed']=="Murrah Buffalo" %}selected{% endif %}>Murrah Buffalo</option>
+    </select>
+
+    <label>Age:</label>
+    <input type="number" name="age" value="{{ animal[3] }}" required><br><br>
+
+    <button type="submit">Update</button>
+</form>
+
+</body>
+</html>
