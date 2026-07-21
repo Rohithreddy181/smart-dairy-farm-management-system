@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Milk Records</title>
+</head>
+<body>
+
+<h2>Milk Tracking Records</h2>
+
+<table border="1">
+    <tr>
+        <th>Animal Name</th>
+        <th>Milk Quantity</th>
+        <th>Date</th>
+    </tr>
+
+    {% for row in data %}
+    <tr>
+        <td>{{ row[0] }}</td>
+        <td>{{ row[1] }}</td>
+        <td>{{ row[2] }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>

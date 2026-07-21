@@ -14,7 +14,7 @@ c.execute('''
 CREATE TABLE IF NOT EXISTS animals (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT,
-    breed TEXT,
+    breed TEXT, 
     age INTEGER
 )
 ''')
@@ -168,6 +168,90 @@ def view_milk(animal_id):
     conn.close()
 
     return render_template('view_milk.html', records=records)
+@app.route('/all_milk')
+def all_milk():
+
+    conn = sqlite3.connect('database.db')
+    c = conn.cursor()
+
+    c.execute("""
+        SELECT animals.name, milk.milk_quantity, milk.date
+        FROM milk
+        JOIN animals
+        ON milk.animal_id = animals.id
+    """)
+
+    data = c.fetchall()
+
+    conn.close()
+
+    return render_template('all_milk.html', data=data)
+@app.route('/all_health')
+def all_health():
+
+    conn = sqlite3.connect('database.db')
+    c = conn.cursor()
+
+    c.execute("""
+        SELECT animals.name,
+               health.temperature,
+               health.weight,
+               health.status,
+               health.date
+        FROM health
+        JOIN animals
+        ON health.animal_id = animals.id
+    """)
+
+    data = c.fetchall()
+
+    conn.close()
+
+    return render_template('all_health.html', data=data)
+@app.route('/healthy_animals')
+def healthy_animals():
+
+    conn = sqlite3.connect('database.db')
+    c = conn.cursor()
+
+    c.execute("""
+        SELECT animals.name,
+               health.temperature,
+               health.weight,
+               health.date
+        FROM health
+        JOIN animals
+        ON health.animal_id = animals.id
+        WHERE health.status='Healthy'
+    """)
+
+    data = c.fetchall()
+
+    conn.close()
+
+    return render_template('healthy_animals.html', data=data)
+@app.route('/unhealthy_animals')
+def unhealthy_animals():
+
+    conn = sqlite3.connect('database.db')
+    c = conn.cursor()
+
+    c.execute("""
+        SELECT animals.name,
+               health.temperature,
+               health.weight,
+               health.date
+        FROM health
+        JOIN animals
+        ON health.animal_id = animals.id
+        WHERE health.status='Sick'
+    """)
+
+    data = c.fetchall()
+
+    conn.close()
+
+    return render_template('unhealthy_animals.html', data=data)
 @app.route('/add_health/<int:animal_id>', methods=['GET', 'POST'])
 def add_health(animal_id):
     if request.method == 'POST':

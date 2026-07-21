@@ -120,7 +120,7 @@
                 <div class="card-box milk-card">
                     <h5 class="card-title">Milk Records</h5>
                     <h1 class="card-number">{{ total_milk }}</h1>
-                    <a href="/animals" class="btn btn-light main-btn mt-3">Milk Tracking</a>
+                    <a href="/all_milk" class="btn btn-light main-btn mt-3">Milk Tracking</a>
                 </div>
             </div>
 
@@ -129,7 +129,7 @@
                 <div class="card-box health-card">
                     <h5 class="card-title">Healthy Cattle</h5>
                     <h1 class="card-number">{{ healthy_count }}</h1>
-                    <a href="/animals" class="btn btn-light main-btn mt-3">Health Status</a>
+                    <a href="/all_health" class="btn btn-light main-btn mt-3">Health Status</a>
                 </div>
             </div>
 
@@ -138,8 +138,25 @@
                 <div class="card-box actions-card">
                     <h5 class="card-title">Quick Actions</h5>
                     <div class="d-grid gap-2 mt-4">
-                        <a href="/add_animal" class="btn btn-light">Add Animal</a>
-                        <a href="/animals" class="btn btn-light">Manage Animals</a>
+
+                        <a href="/add_animal" class="btn btn-light">
+                        Add Animal
+                        </a>
+
+                        <a href="/animals" class="btn btn-light">
+                        Manage Animals
+                        </a>
+
+                        <!-- 🟢 Healthy -->
+                        <a href="/healthy_animals" class="btn btn-success">
+                            Healthy Animals
+                        </a>
+
+                        <!-- 🔴 Unhealthy -->
+                        <a href="/unhealthy_animals" class="btn btn-danger">
+                            Unhealthy Animals
+                        </a>
+
                     </div>
                 </div>
             </div>
